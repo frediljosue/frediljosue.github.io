@@ -4,162 +4,166 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fredil Martinez portfolio</title>
-<meta name="claude:search" content="Mechanical engineering student portfolio and resume website for Fredil Martinez Orellana. Shows a robot arm build, microcontroller tools, a transfer planner and air quality research, with screenshots, a sensor data chart and a downloadable resume. Dark graphite opening with red accents, white and gray sections below.">
 <meta name="description" content="Fredil Martinez Orellana, mechanical engineering student in Miami. Robotics, 3D-printed design, microcontrollers and sensor research.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<script>
+{ // Set the theme before the page paints, so it never flashes.
+  const e = document.documentElement; let t; try { t = localStorage.theme } catch {}
+  e.classList.add('js'); e.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+}
+</script>
 <style>
 /* Spacing: multiples of 8px. Type: 18px base, ratio 1.2 (15 18 22 26 31 37 45 54). */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#121417);--ink:light-dark(#16191d,#f0f2f4);--mute:light-dark(#555c66,#aeb5be);--line:light-dark(#d3d7dc,#363c45);--soft:light-dark(#eef0f2,#1c1f24);--main:#1d2127;--link:light-dark(#b8232a,#ff9c9c);--accent:#cf2a31;--on:#fff;
---t-1:15px;--t0:18px;--t1:22px;--t2:26px;--t3:31px;--t5:45px;--t6:54px;
---s1:8px;--s2:16px;--s3:24px;--s4:32px;--s6:48px;--s8:64px;--s12:96px;
---glass:#1a1e2480;--glass2:#ffffff1a;--rim:#ffffff59}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121417);--ink:light-dark(#16191d,#f0f2f4);--mute:light-dark(#555c66,#aeb5be);--line:light-dark(#d3d7dc,#363c45);--soft:light-dark(#eef0f2,#1c1f24);--card:light-dark(#fff,#1c1f24);--main:#1d2127;--red:#cf2a31;--link:light-dark(#b8232a,#ff9c9c);--rim:#ffffff38}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:88px}
-body{margin:0;background:var(--bg);color:var(--ink);font:var(--t0)/28px Barlow,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/28px Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Barlow Semi Condensed","Arial Narrow",sans-serif;font-weight:700;margin:0;text-wrap:balance}
-h1{font-size:var(--t6);line-height:56px;letter-spacing:-.01em}h2{font-size:var(--t5);line-height:48px}h3{font-size:var(--t3);line-height:32px}
-p{margin:0;max-width:64ch}a{color:var(--link);text-underline-offset:3px}
+h2{font-size:45px;line-height:48px}h3{font-size:26px;line-height:32px}
+p,dl,dd,figure,blockquote{margin:0}p{max-width:64ch}
+a{color:var(--link);text-underline-offset:3px}
+img,video{display:block;max-width:100%;height:auto}svg{flex:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
-img{display:block;max-width:100%;height:auto}
-.band{padding:var(--s12) max(5vw,16px)}.in{max-width:1240px;margin:auto}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s8);align-items:center}
-.lead{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
-.stack{display:grid;gap:var(--s2);align-content:start}.items{gap:var(--s12)}.items>h2{margin-bottom:calc(-1*var(--s6))}.wide{gap:var(--s4)}
-.status{font-weight:600;font-size:var(--t-1);line-height:24px;padding-left:var(--s2);border-left:4px solid var(--accent)}
-.blue{background:var(--main);color:#fff}
-.orange{background:var(--accent);color:var(--on)}.orange a{color:var(--on)}
-.soft{background:var(--soft)}
-/* Layered glass: a tinted, blurred sheet with a light rim, and thinner sheets on top of it. */
-.glass{background:var(--glass);border:1px solid var(--rim);box-shadow:inset 0 1px 0 #ffffff40,0 24px 64px #0006;-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5);border-radius:16px}
-.glass2{background:var(--glass2);border:1px solid var(--rim);box-shadow:inset 0 1px 0 #ffffff2e;border-radius:8px}
-/* Ambient light: soft red and blue glows behind the dark sections. */
-.glow{position:relative;isolation:isolate;overflow:clip}
-.glow::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(48% 40% at 8% 12%,#cf2a3173,transparent),radial-gradient(48% 40% at 96% 56%,#2f86c266,transparent),radial-gradient(40% 32% at 24% 100%,#cf2a3159,transparent)}
-/* The hero light stays on the empty side, so it never tints the photo. */
-.hero::before{background:radial-gradient(40% 56% at 0 24%,#cf2a3180,transparent),radial-gradient(32% 40% at 16% 100%,#2f86c259,transparent)}
-.top{background:#1a1e24a6;position:sticky;top:0;z-index:5;margin-bottom:-64px;border-radius:0;border-width:0 0 1px;box-shadow:none;padding:0 max(5vw,16px);color:#fff}
-nav{display:flex;flex-wrap:wrap;gap:0 var(--s3);align-items:center;min-height:64px}
-nav a{color:#fff;text-decoration:none;font-weight:500;min-height:48px;display:flex;align-items:center}nav a:hover{text-decoration:underline}
-nav a:first-child{margin-right:auto;font-weight:600}
-.hero{min-height:100vh;min-height:100svh;display:grid;align-content:end;gap:var(--s3);padding-block:88px var(--s4)}
-.hero>*{width:100%}
-.photo{position:absolute;inset:0;z-index:-2;overflow:clip}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.photo .fill{inset:-48px;width:calc(100% + 96px);height:calc(100% + 96px);max-width:none;filter:blur(32px) brightness(.55)}
-.photo .main{left:auto;width:62%;object-position:50% 100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%);mask-image:linear-gradient(90deg,transparent,#000 24%)}
-.panel{max-width:528px;padding:var(--s4);gap:var(--s3)}
-.btns{display:flex;flex-wrap:wrap;gap:var(--s2)}
-.btn{min-height:48px;padding:0 var(--s3);display:inline-flex;align-items:center;font-weight:600;text-decoration:none;color:#fff}
-.btn.main{background:var(--accent);border:1px solid var(--accent);border-radius:8px;color:var(--on)}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s1);margin-block:0;padding:var(--s1)}
-.facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:var(--s2)}.facts dd{margin:0;font:700 var(--t5)/48px "Barlow Semi Condensed",sans-serif}.facts dt{font-size:var(--t-1);line-height:20px}
-.spec{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s1) var(--s3);border-top:2px solid var(--ink);padding-top:var(--s2)}
-.spec dt{font-weight:600}.spec dd{margin:0;color:var(--mute)}
-figure{margin:0}figcaption{font-size:var(--t-1);line-height:24px;color:var(--mute);margin-top:var(--s1)}
-.shot{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
-.pair{display:flex;gap:var(--s3);align-items:flex-end;justify-content:center}.pair figure{flex:1}.pair img{margin:auto;max-height:464px;border-radius:8px}.pair figcaption{text-align:center}
-.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4);list-style:none;padding:0;margin:0}
-.flow li{padding:var(--s3);position:relative}.flow li+li::before{content:"";position:absolute;left:-33px;top:50%;width:32px;border-top:2px solid #fff}
-.flow b{display:block;font:700 var(--t2)/32px "Barlow Semi Condensed",sans-serif;margin-bottom:var(--s1)}
-.blue figcaption{color:#e3e6ea}.sensor{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}.sensor img{width:100%}.scroll{overflow-x:auto;border-radius:8px}
-.rows{list-style:none;margin:0;padding:0}.rows li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--s1) var(--s4);padding:var(--s3) 0;border-top:1px solid var(--line)}
-.rows h3{font-size:var(--t2)}.mail{font-size:var(--t1);line-height:32px;font-weight:600}
-@media(min-width:1600px){.photo .main{width:56%}}
-@media(max-width:1000px){.two,.lead,.sensor{gap:var(--s6)}h1{font-size:45px;line-height:48px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){h1{font-size:37px;line-height:40px}h2{font-size:37px;line-height:40px}h3{font-size:26px;line-height:32px}.band{padding-block:var(--s8)}.items{gap:var(--s8)}.items>h2{margin-bottom:calc(-1*var(--s4))}
-.two,.lead,.sensor{grid-template-columns:minmax(0,1fr);gap:var(--s3)}.pic-first{order:-1}
-.top{position:relative;padding-block:var(--s1);margin-bottom:0;background:#1d2127}html{scroll-padding-top:16px}nav{gap:0;justify-content:space-between;font-size:16px}nav a:first-child{width:100%}
-.hero{min-height:0;padding-block:min(72vw,480px) var(--s3);gap:var(--s2)}.photo .main{width:100%;height:auto;aspect-ratio:1500/1340;bottom:auto;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
-.hero::before{background:radial-gradient(80% 32% at 0 64%,#cf2a3180,transparent),radial-gradient(80% 32% at 100% 96%,#2f86c266,transparent)}.panel{padding:var(--s3);max-width:none}.flow{grid-template-columns:minmax(0,1fr)}.scroll img{max-width:none;width:760px}.flow li+li::before{left:50%;top:-33px;width:0;height:32px;border:0;border-left:2px solid #fff}.rows li{grid-template-columns:minmax(0,1fr)}}
+figcaption{margin-top:8px;font-size:15px;line-height:24px;color:var(--mute)}
+.page-width{width:100%;max-width:1240px;margin-inline:auto}
+.projects-section,.leadership-section,.skills-coursework{width:min(1240px,100% - max(10vw,32px))}
+.site-header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:24px;min-height:72px;padding:0 max(5vw,16px,50vw - 620px);background:#1a1e24d9;color:#fff;border-bottom:1px solid var(--rim);-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5)}
+.name-link{display:grid;gap:4px;margin-right:auto;color:#fff;font-weight:600;text-decoration:none}.name-line{width:32px;height:3px;background:var(--red)}
+.portfolio-nav{display:flex;gap:24px}.portfolio-nav a{display:flex;align-items:center;min-height:48px;color:#fff;font-weight:500;text-decoration:none}.portfolio-nav a:hover{text-decoration:underline}
+.header-actions{display:flex}.header-actions button{display:grid;place-items:center;width:48px;height:48px;border-radius:8px}.header-actions button:hover{background:#ffffff1f}
+.header-actions .mobile-menu-control,.sun,.close-icon{display:none}
+[data-theme=dark] .sun{display:block}[data-theme=dark] .moon{display:none}
+html:not(.js) .header-actions .theme-control{display:none}
+.photo-hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:min(calc(100svh - 72px - 128px),880px);padding:48px max(5vw,16px);background:var(--main);color:#fff}
+.photo-hero-fill,.photo-hero-main{position:absolute;object-fit:cover;max-width:none}
+.photo-hero-fill{z-index:-3;inset:-48px;width:calc(100% + 96px);height:calc(100% + 96px);filter:blur(32px) brightness(.55)}
+.photo-hero-main{z-index:-2;top:0;right:0;width:60%;height:100%;object-position:50% 70%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28%);mask-image:linear-gradient(90deg,transparent,#000 28%)}
+.photo-hero-glow{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(40% 56% at 0 24%,#cf2a3166,transparent),radial-gradient(32% 40% at 12% 100%,#2f86c24d,transparent)}
+.photo-hero-text{width:100%;max-width:1240px;margin:0 auto}
+.photo-hero-glass{max-width:504px;padding:32px;border:1px solid #ffffff59;border-radius:16px;background:#1a1e2480;-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5)}
+.photo-hero-glass h1{font-size:clamp(37px,3.9vw,54px);line-height:1.06}
+.photo-hero-glass p{margin:16px 0 24px}
+.photo-hero-buttons{display:flex;flex-wrap:wrap;gap:8px}
+.photo-hero-buttons a,.portfolio-button{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border:1px solid #ffffff59;border-radius:8px;background:#ffffff1a;color:#fff;font-weight:600;text-decoration:none}
+.photo-hero-buttons a:first-child,.portfolio-button{background:var(--red);border-color:var(--red)}
+.facts-strip{padding:0 max(5vw,16px);background:var(--main);color:#fff;border-top:1px solid var(--rim)}
+.facts-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.fact{padding:16px 24px;border-left:1px solid var(--rim)}.fact:first-child{padding-left:0;border:0}
+.fact strong{display:block;font:700 45px/48px "Barlow Semi Condensed",sans-serif}.fact p{font-size:15px;line-height:20px;color:#e3e6ea}
+.projects-section{padding-block:96px}.software-section{margin-top:96px}
+.section-heading{display:flex;align-items:center;gap:16px;margin-bottom:32px}
+.section-icon{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:8px;background:var(--red);color:#fff}
+.featured-project,.project-card,.leadership-grid article{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.featured-project{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:center}
+.featured-media figcaption,.project-card figcaption{margin:0;padding:8px 24px;border-bottom:1px solid var(--line)}.featured-media figcaption{border:0}
+.featured-media video{width:100%}
+.featured-copy,.project-copy{display:grid;gap:16px;align-content:start;padding:32px}.featured-copy h3{font-size:37px;line-height:40px}.project-copy{padding:24px}
+.hardware-grid,.software-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}.hardware-grid{margin-top:32px}
+.project-card img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:0 0}
+.hardware-grid img{object-fit:contain;object-position:50%;background:#eeeff1}
+.project-status{padding-left:16px;border-left:4px solid var(--red);font-size:15px;line-height:24px;font-weight:600}
+.project-links{display:flex;flex-wrap:wrap;gap:8px 24px}.project-link{display:inline-flex;align-items:center;gap:4px;min-height:32px;font-weight:500}
+.research-section{position:relative;isolation:isolate;overflow:clip;padding:96px max(5vw,16px);background:var(--main);color:#fff}
+.research-section::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(48% 40% at 8% 12%,#cf2a3173,transparent),radial-gradient(48% 40% at 96% 56%,#2f86c266,transparent),radial-gradient(40% 32% at 24% 100%,#cf2a3159,transparent)}
+.research-section figcaption{color:#e3e6ea}.research-section img{border-radius:8px}
+.research-section h2{max-width:20em}
+.research-intro{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:64px;align-items:center}.research-intro>div:first-child{display:grid;gap:16px}.research-role{font-weight:600}
+.sensor-images{display:grid;grid-template-columns:1fr 1fr;gap:24px}.sensor-images img{width:100%;aspect-ratio:8/9;object-fit:cover}
+.research-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:48px 0}
+.research-steps>div{position:relative;padding:24px;background:#ffffff14;border:1px solid var(--rim);border-radius:8px}
+.research-steps>div+div::before{content:"";position:absolute;left:-33px;top:50%;width:32px;border-top:2px solid #fff}
+.research-steps span{display:grid;place-items:center;width:32px;height:32px;margin-bottom:16px;border-radius:50%;background:var(--red);font-weight:600}
+.research-steps h3{margin-bottom:8px}.research-chart img{width:100%}.research-support{margin-top:32px}
+.chart-scroll{overflow-x:auto}
+.leadership-section{padding-block:96px}.leadership-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.leadership-grid article{display:grid;gap:8px;align-content:start;padding:24px}
+.story-section,.resume-section{padding:96px max(5vw,16px);background:var(--soft)}
+.story-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:64px}.story-grid .section-heading{margin-bottom:16px}.story-accent{width:64px;height:4px;background:var(--red)}
+.story-copy{display:grid;gap:16px}.story-copy blockquote{margin-top:16px;padding-left:24px;border-left:4px solid var(--red);font:600 26px/36px "Barlow Semi Condensed",sans-serif;max-width:32em}
+.skills-coursework{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px;padding-block:96px}.skills-coursework h2{margin-bottom:24px}
+.skills-list>div,.coursework-item{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr);gap:8px 24px;padding:16px 0;border-top:1px solid var(--line)}
+.skills-list dt,.coursework-item h3{font:600 18px/28px Barlow,sans-serif}.skills-list dd,.coursework-item p{color:var(--mute)}
+.resume-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px;align-items:start}.resume-grid>div{display:grid;gap:16px;justify-items:start}.resume-preview img{border:1px solid var(--line);border-radius:8px}
+.contact-footer{padding:96px max(5vw,16px);background:var(--red);color:#fff}.contact-footer h2{max-width:14em}
+.contact-links{display:flex;flex-wrap:wrap;gap:16px 40px;margin-top:32px}.contact-links>*{display:inline-flex;align-items:center;gap:8px;min-height:48px;color:#fff;font-weight:600}
+@media(max-width:900px){.portfolio-nav{gap:16px}.featured-project,.research-intro,.resume-grid,.skills-coursework{grid-template-columns:minmax(0,1fr)}.research-intro,.skills-coursework,.resume-grid{gap:48px}.facts-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fact:nth-child(3){padding-left:0;border-left:0}}
+@media(max-width:760px){h2,.featured-copy h3{font-size:31px;line-height:36px}
+.projects-section,.leadership-section,.skills-coursework,.research-section,.story-section,.resume-section,.contact-footer{padding-block:64px}.software-section{margin-top:64px}
+.hardware-grid,.software-grid,.leadership-grid,.story-grid,.research-steps{grid-template-columns:minmax(0,1fr)}.story-grid{gap:24px}.featured-copy{padding:24px}
+.research-steps>div+div::before{left:50%;top:-33px;width:0;height:32px;border:0;border-left:2px solid #fff}.chart-scroll img{width:760px;max-width:none}
+.js .header-actions .mobile-menu-control{display:grid}.js .portfolio-nav{display:none;position:absolute;inset:100% 0 auto;flex-direction:column;gap:0;padding:8px max(5vw,16px) 16px;background:var(--main);border-bottom:1px solid var(--rim)}.js .portfolio-nav.is-open{display:flex}
+html:not(.js) .site-header{position:static;flex-wrap:wrap}html:not(.js) .portfolio-nav{flex-wrap:wrap}
+.site-header:has(.is-open) .menu-icon{display:none}.site-header:has(.is-open) .close-icon{display:block}
+.photo-hero{min-height:0;padding-top:min(68vw,460px);padding-bottom:24px}
+.photo-hero-main{width:100%;height:auto;aspect-ratio:1500/1340;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+.photo-hero-glow{background:radial-gradient(80% 32% at 0 72%,#cf2a3166,transparent)}.photo-hero-glass{max-width:none;padding:24px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media(prefers-reduced-transparency:reduce){.glass{background:#1a1e24;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(prefers-reduced-transparency:reduce){.site-header,.photo-hero-glass{background:#1a1e24;-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
 </head>
 <body>
-<div class="top glass"><div class="in"><nav aria-label="Sections"><a href="#top">Fredil Martinez Orellana</a><a href="#projects">Projects</a><a href="#research">Research</a><a href="#leadership">Leadership</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav></div></div>
-<header class="hero blue band glow" id="top">
-<div class="photo"><img class="fill" src="img/learm-test.webp" alt=""><img class="main" src="img/learm-test.webp" width="1500" height="1340" alt="Student in glasses, white shirt and black tie holding multimeter probes over the controller board of a blue robot arm"></div>
-<div class="in"><div class="stack panel glass">
-<h1>Mechanical engineering student building robots and the tools to make them</h1>
-<p>I study at The Honors College at Miami Dade College and will transfer in fall 2027 to finish my degree in mechanical engineering, aiming for robotics and mechatronics.</p>
-<div class="btns"><a class="btn main" href="#projects">See the work</a><a class="btn glass2" href="#resume">Resume</a><a class="btn glass2" href="https://github.com/frediljosue">GitHub</a></div>
-</div></div>
-<dl class="in facts glass" aria-label="Highlights">
-<div class="glass2"><dt>NASA Space Apps Challenge local event 2025, Team Cosmos App</dt><dd>1st</dd></div>
-<div class="glass2"><dt>GPA, The Honors College</dt><dd>3.86</dd></div>
-<div class="glass2"><dt>Vice President, IEEE Robotics and Automation Society at Padrón Campus</dt><dd>VP</dd></div>
-<div class="glass2"><dt>Transferring for mechanical engineering</dt><dd>2027</dd></div>
-</dl>
-</header>
-
-<main>
-<section class="band" id="projects"><div class="in stack items"><h2>Hardware builds</h2>
-<div class="two lead"><div class="stack"><h3>LeArm robot arm</h3><p>An ESP32 robot arm I built with my robotics club and programmed in the Arduino IDE, working through compilation and library issues.</p><p>I used a multimeter to measure the voltage it needed to work properly. It can now grip a bottle and lift it off the table.</p><p><a href="https://www.instagram.com/reel/DagP8_kPJAR/">Full build video</a> · <a href="https://www.instagram.com/reel/DayQeQ8PlGL/">Pickup and delivery</a> · <a href="https://www.instagram.com/ieeeroboticsmdc/">Club Instagram</a></p></div>
-<figure class="pic-first"><video class="shot" src="video/learm-lift.mp4" poster="img/learm-lift.webp" width="1276" height="720" controls muted playsinline preload="none" aria-label="The blue robot arm closes its gripper on a soda bottle and lifts it off the table. No sound."></video><figcaption>The arm lifting a bottle, 10 seconds, no sound</figcaption></figure></div>
-<div class="two"><figure><img class="shot" src="img/adapter.webp" width="1600" height="1200" alt="Four groups of red 3D parts: a square base plate with a round housing, a tall sleeve, a lever ring with a retaining ring, and six curved iris blades" loading="lazy"><figcaption>Base, sleeve, lever ring with retainer, and the six blades, drawn from the print files</figcaption></figure>
-<div class="stack"><h3>Microscope phone adapter</h3><p>A 3D-printed eyepiece mount for lab microscopes, with swappable plates so different phones fit the same mount.</p><p>This version uses a six-blade iris moved by a lever ring. A full set takes about 95 g of PLA and 4 hours to print.</p><p class="status">In progress. Designed with Claude.</p></div></div>
-<div class="two"><div class="stack"><h3 id="rover">MRV-6 rover</h3><p>A six-wheel rover with rocker-bogie suspension, a chassis with a battery drawer and electronics tray, and a camera head on a panning mast.</p><p><strong>My role: mentor.</strong> I guide the robotics club team working on this rover.</p><p>The 25 print files are ready for a Prusa MK3S. One full rover is estimated at 1.6 kg of ABS and 243 hours of printing.</p><p class="status">Ready to print. Designed by the team with Claude.</p></div>
-<figure class="pic-first"><img class="shot" src="img/rover.webp" width="1800" height="900" alt="Six red 3D rover parts: a treaded wheel, bogie arm, chassis box, rocker hub, rocker arm and camera head" loading="lazy"><figcaption>Wheel, bogie, chassis, rocker hub, rocker arm and camera head, drawn from the print files</figcaption></figure></div></div></section>
-
-<section class="band soft" id="tools"><div class="in stack items"><h2>Software tools</h2>
-<div class="two"><div class="stack"><h3>MicroLab, a bench you can’t burn out</h3><p>A 3D browser simulator so Robotics Club members can practice before touching hardware. Wire a circuit, write real Arduino code, and it warns you about mistakes such as too much current on a pin.</p><p><strong>23 boards, 57 parts and 12 lessons.</strong></p><p class="status">Working. Built with Claude.</p><p><a href="https://frediljosue.github.io/MicroLab/">Open MicroLab</a> · <a href="https://github.com/frediljosue/MicroLab">Code</a></p></div>
-<figure class="pic-first"><img class="shot" src="img/microlab.webp" width="1600" height="950" alt="MicroLab: an Arduino Uno wired to a sensor and a small display, beside its code" loading="lazy"><figcaption>A weather station running on a simulated Arduino Uno</figcaption></figure></div>
-<div class="two"><figure><img class="shot" src="img/inspector.webp" width="1600" height="900" alt="Wiring Inspector labelling an ESP32 board and an OLED display on live camera video" loading="lazy"><figcaption>Identifying a real ESP32 and display through a phone camera</figcaption></figure>
-<div class="stack"><h3>Wiring Inspector</h3><p>A camera app that checks microcontroller wiring before you power it on. It names the parts it sees, asks when it isn’t sure, marks problems on the video and suggests a fix.</p><p>Works with a laptop webcam, or a phone linked by QR code.</p><p class="status">In development. Built with Claude.</p><p><a href="https://frediljosue.github.io/Microcontroller-Inspector/">Open Wiring Inspector</a> · <a href="https://github.com/frediljosue/Microcontroller-Inspector">Code and guide</a></p></div></div>
-<div class="two"><div class="stack"><h3>Transfer Planner</h3><p>A no-account web app that helps community college students track transfer applications, essays, documents, aid and scholarships. All data stays on the student’s device, with JSON, CSV and calendar export and offline use.</p><p class="status">Working. My idea, built with Claude.</p><p><a href="https://frediljosue.github.io/transfer-planner/">Open Transfer Planner</a> · <a href="https://github.com/frediljosue/transfer-planner">Code</a></p></div>
-<figure class="pic-first"><img class="shot" src="img/planner.webp" width="1600" height="950" alt="Transfer Planner overview screen with a sidebar for universities, scholarships, courses, essays and deadlines" loading="lazy"><figcaption>The overview screen before any schools are added</figcaption></figure></div>
-<div class="two"><figure><img class="shot" src="img/meteor.webp" width="1387" height="650" alt="Meteor Madness Simulator with a list of historical impacts, Chelyabinsk selected, and damage zones drawn as rings on a map" loading="lazy"><figcaption>The Chelyabinsk meteor replayed on today’s map</figcaption></figure>
-<div class="stack"><h3>Meteor Madness Simulator</h3><p>A website that models an asteroid impact on Earth. You set the size, speed and angle, and it maps the damage zones and compares ways to stop it, using NASA near-Earth object and Sentry risk data.</p><p>Built by a team of five, Cosmos App, for the 2025 NASA Space Apps Challenge.</p><p class="status">1st place at the local event.</p></div></div>
-</div></section>
-
-<section class="band blue glow" id="research"><div class="in stack wide">
-<div class="two sensor"><div class="stack">
-<h2>Research: testing the sensor our air monitor will be judged against</h2>
-<p>Student Researcher, STEM Research Institute at Miami Dade College, summer 2026, with faculty mentor Orestes Cubas Farinas.</p>
-<p>I deployed a PurpleAir Flex, collected its data from June to July and plotted it in MATLAB. The result is a technical baseline for a Raspberry Pi monitor our team is building.</p>
-<p><strong>What I found:</strong> it is low cost, easy to install and runs continuously. Its limits are sensitivity to humidity, lower accuracy than reference-grade monitors and full datasets that must be pulled from an SD card by hand.</p>
-</div><div class="pair"><figure><img src="img/sensor.webp" width="603" height="680" alt="White PurpleAir Flex sensor strapped to a metal pole" loading="lazy"><figcaption>The sensor mounted up high for cleaner readings</figcaption></figure><figure><img src="img/sensor-inside.webp" width="905" height="1020" alt="Underside of the sensor showing two metal particle counters side by side, each with a small fan" loading="lazy"><figcaption>Inside: the two laser particle sensors</figcaption></figure></div></div>
-<ol class="flow"><li class="glass2"><b>PurpleAir Flex</b>Two laser particle sensors, logging every 2 minutes</li><li class="glass2"><b>Reference data</b>PM1, PM2.5 and PM10, plus temperature, humidity and pressure</li><li class="glass2"><b>Raspberry Pi monitor</b>Next step: compare its readings against the baseline</li></ol>
-<figure><div class="scroll" tabindex="0" role="region" aria-label="Air quality chart"><img src="img/aqi.webp" width="2376" height="1068" alt="Chart of PM2.5 air quality index from mid June to mid July 2026. Most readings sit in the low bands, with a few short spikes far above them, and both sensor channels follow each other closely." loading="lazy"></div><figcaption>PM2.5 air quality index from both sensor channels, June to July 2026, over the EPA category bands. The two channels track each other closely, with a few short spikes.</figcaption></figure>
-<p>Presented as a 48 by 36 inch poster and abstract at the institute’s symposium. Supported in part by the U.S. Department of Education and the National Science Foundation.</p>
-</div></section>
-
-<section class="band soft" id="leadership"><div class="in stack wide"><h2>Leadership, community and awards</h2><ul class="rows">
-<li><h3>IEEE Robotics and Automation Society</h3><p>Vice President at Padrón Campus since June 2026. I helped re-establish the club and mentor the member team working on the <a href="#rover">MRV-6 rover</a>.</p></li>
-<li><h3>The World of Microcontrollers</h3><p>An introductory hardware workshop I created and presented for the club.</p></li>
-<li><h3>Engineering service</h3><p>IEEE Robotics and Automation Society Day of Service, November 2026. Virginia Key Beach Cleanup with Engineers for a Sustainable World, October 2026.</p></li>
-<li><h3>SharkByte</h3><p><strong>3rd place</strong> with my team in the EC-Council Challenge, fall 2026.</p></li>
-</ul></div></section>
-
-<section class="band"><div class="in two" style="align-items:start">
-<div class="stack"><h2>Why I engineer</h2><p>I grew up in Honduras. As a kid I traveled to another state to see my dad, who worked in construction. After long days he was often too tired to play. That stuck with me.</p><p>Mechanical Engineering appeals to me because of my childhood. Since I was a kid, I have loved technology and what it is able to accomplish. I remember asking my family how the car and our toys worked. As I grew, I started playing with Legos, and I fell in love with the idea of creating, making my own creations using the pieces.</p><p>The last thing that made me realize that I want to study this field was Tony Stark and Peter Parker. I remember thinking how cool they were when they created their own technologies.</p><p>I want to build robots and machines that take on the hardest physical work, so parents get more time with their kids.</p></div>
-<div class="stack"><h2>Skills</h2><dl class="spec"><dt>Hardware</dt><dd>Arduino, ESP32, Raspberry Pi, sensors, 3D printing</dd><dt>Programming</dt><dd>Python, MATLAB, Git and GitHub</dd><dt>Design and data</dt><dd>Blender, matplotlib, technical posters</dd><dt>AI tools</dt><dd>AI-assisted development with Claude</dd></dl>
-<h2 style="margin-top:32px">Engineering coursework</h2><dl class="spec"><dt>Completed</dt><dd>Calculus 1 and 2, Physics with Calculus 1, Python programming</dd><dt>Spring 2027</dt><dd>Calculus 3, Differential Equations, Linear Algebra</dd></dl></div>
-</div></section>
-<section class="band soft" id="resume"><div class="in two" style="align-items:start"><div class="stack"><h2>Resume</h2><p>One page, PDF.</p><p><a class="btn main" id="dl" href="resume/Resume_Fredil_Martinez.pdf" download>Download resume</a></p><p id="dlmsg" role="status"></p></div>
-<figure><img class="shot" src="img/resume.webp" width="1445" height="1870" alt="Preview of the one-page resume of Fredil Martinez Orellana" loading="lazy"></figure></div></section>
-</main>
-
-<footer class="band orange" id="contact"><div class="in two"><h2>Looking for a robotics or mechanical engineering student?</h2><div class="stack"><p class="mail"><a href="mailto:frediljosue@gmail.com">frediljosue@gmail.com</a><br><a href="https://github.com/frediljosue">github.com/frediljosue</a></p><p>Miami, Florida</p></div></div></footer>
+<div class="engineering-portfolio">
+<header class="site-header"><a href="#top" class="name-link">Fredil Martinez Orellana<span class="name-line" aria-hidden="true"></span></a><nav aria-label="Main navigation" id="mobile-navigation" class="portfolio-nav"><a href="#projects">Projects</a><a href="#research">Research</a><a href="#leadership">Leadership</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav><div class="header-actions"><button type="button" class="theme-control" aria-label="Switch to dark mode"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="moon" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sun" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button><button type="button" class="mobile-menu-control" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-navigation"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="menu-icon" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg><svg class="close-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div></header>
+<main id="top">
+<section class="photo-hero" aria-labelledby="hero-title"><img class="photo-hero-fill" src="img/learm-test.webp" alt="" aria-hidden="true"/><img class="photo-hero-main" src="img/learm-test.webp" alt="Fredil testing the LeArm robot arm with a multimeter"/><div class="photo-hero-glow" aria-hidden="true"></div><div class="photo-hero-text"><div class="photo-hero-glass"><h1 id="hero-title">Mechanical engineering student building robots and the tools to make them</h1><p>I study at The Honors College at Miami Dade College and will transfer in fall 2027 to finish my degree in mechanical engineering, aiming for robotics and mechatronics.</p><div class="photo-hero-buttons"><a href="#projects">See the work<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></a><a href="#resume">Resume<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><a href="https://github.com/frediljosue" target="_blank" rel="noopener noreferrer">GitHub<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div></div></div></section>
+<div class="facts-strip"><div class="page-width facts-grid"><div class="fact"><strong>1st</strong><p>NASA Space Apps Challenge local event 2025, Team Cosmos App</p></div><div class="fact"><strong>3.86</strong><p>GPA, The Honors College</p></div><div class="fact"><strong>VP</strong><p>Vice President, IEEE Robotics and Automation Society at Padrón Campus</p></div><div class="fact"><strong>2027</strong><p>Transferring for mechanical engineering</p></div></div></div><div id="projects" class="page-width projects-section">
+<section aria-labelledby="hardware-heading"><div class="section-heading"><span class="section-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"></path><path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"></path><path d="M12 2v2"></path><path d="M12 22v-2"></path><path d="m17 20.66-1-1.73"></path><path d="M11 10.27 7 3.34"></path><path d="m20.66 17-1.73-1"></path><path d="m3.34 7 1.73 1"></path><path d="M14 12h8"></path><path d="M2 12h2"></path><path d="m20.66 7-1.73 1"></path><path d="m3.34 17 1.73-1"></path><path d="m17 3.34-1 1.73"></path><path d="m11 13.73-4 6.93"></path></svg></span>
+<h2 id="hardware-heading">Hardware builds</h2></div>
+<article class="featured-project"><div class="featured-media">
+<figure><video controls="" muted="" playsinline="" preload="none" poster="img/learm-lift.webp" aria-label="LeArm robot arm lifting a bottle"><source src="video/learm-lift.mp4" type="video/mp4"/></video><figcaption>The arm lifting a bottle, 10 seconds, no sound</figcaption></figure></div>
+<div class="featured-copy"><h3>LeArm robot arm</h3><p>An ESP32 robot arm I built with my robotics club and programmed in the Arduino IDE, working through compilation and library issues.</p><p>I used a multimeter to measure the voltage it needed to work properly. It can now grip a bottle and lift it off the table.</p><div class="project-links"><a class="project-link" href="https://www.instagram.com/reel/DagP8_kPJAR/" target="_blank" rel="noopener noreferrer">Full build video<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><a class="project-link" href="https://www.instagram.com/reel/DayQeQ8PlGL/" target="_blank" rel="noopener noreferrer">Pickup and delivery<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><a class="project-link" href="https://www.instagram.com/ieeeroboticsmdc/" target="_blank" rel="noopener noreferrer">Club Instagram<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div></div></article><div class="hardware-grid">
+<article class="project-card">
+<figure><img width="1600" height="1200" src="img/adapter.webp" alt="Microscope phone adapter components, including the six-blade iris" loading="lazy"/><figcaption>Base, sleeve, lever ring with retainer, and the six blades, drawn from the print files</figcaption></figure>
+<div class="project-copy"><h3>Microscope phone adapter</h3><p>A 3D-printed eyepiece mount for lab microscopes, with swappable plates so different phones fit the same mount.</p><p>This version uses a six-blade iris moved by a lever ring. A full set takes about 95 g of PLA and 4 hours to print.</p><p class="project-status">In progress. Designed with Claude.</p></div></article>
+<article id="rover" class="project-card">
+<figure><img width="1800" height="900" src="img/rover.webp" alt="MRV-6 rover print components, including wheels, suspension, chassis and camera head" loading="lazy"/><figcaption>Wheel, bogie, chassis, rocker hub, rocker arm and camera head, drawn from the print files</figcaption></figure>
+<div class="project-copy"><h3>MRV-6 rover</h3><p>A six-wheel rover with rocker-bogie suspension, a chassis with a battery drawer and electronics tray, and a camera head on a panning mast.</p><p><strong>My role: mentor.</strong> I guide the robotics club team working on this rover.</p><p>The 25 print files are ready for a Prusa MK3S. One full rover is estimated at 1.6 kg of ABS and 243 hours of printing.</p><p class="project-status">Ready to print. Designed by the team with Claude.</p></div></article></div></section>
+<section class="software-section"><div class="section-heading"><span class="section-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></span>
+<h2>Software tools</h2></div><div class="software-grid">
+<article class="project-card software-card">
+<figure class="software-media"><img width="1600" height="950" class="software-image" src="img/microlab.webp" alt="An Arduino Uno wired to a sensor and a small display, beside its code" loading="lazy"/><figcaption>A weather station running on a simulated Arduino Uno</figcaption></figure>
+<div class="project-copy"><h3>MicroLab, a bench you can&#x27;t burn out</h3><p>A 3D browser simulator so Robotics Club members can practice before touching hardware. Wire a circuit, write real Arduino code, and it warns you about mistakes such as too much current on a pin.</p><p>23 boards, 57 parts and 12 lessons.</p><p class="project-status">Working. Built with Claude.</p><div class="project-links"><a class="project-link" href="https://frediljosue.github.io/MicroLab/" target="_blank" rel="noopener noreferrer">Open MicroLab<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><a class="project-link" href="https://github.com/frediljosue/MicroLab" target="_blank" rel="noopener noreferrer">Code<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div></div></article>
+<article class="project-card software-card">
+<figure class="software-media"><img width="1600" height="900" class="software-image" src="img/inspector.webp" alt="An ESP32 board and an OLED display labelled on live camera video" loading="lazy"/><figcaption>Identifying a real ESP32 and display through a phone camera</figcaption></figure>
+<div class="project-copy"><h3>Wiring Inspector</h3><p>A camera app that checks microcontroller wiring before you power it on. It names the parts it sees, asks when it isn&#x27;t sure, marks problems on the video and suggests a fix.</p><p>Works with a laptop webcam, or a phone linked by QR code.</p><p class="project-status">In development. Built with Claude.</p><div class="project-links"><a class="project-link" href="https://frediljosue.github.io/Microcontroller-Inspector/" target="_blank" rel="noopener noreferrer">Open Wiring Inspector<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><a class="project-link" href="https://github.com/frediljosue/Microcontroller-Inspector" target="_blank" rel="noopener noreferrer">Code and guide<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div></div></article>
+<article class="project-card software-card">
+<figure class="software-media"><img width="1600" height="950" class="software-image" src="img/planner.webp" alt="Overview screen with a sidebar for universities, scholarships, courses, essays and deadlines" loading="lazy"/><figcaption>The overview screen before any schools are added</figcaption></figure>
+<div class="project-copy"><h3>Transfer Planner</h3><p>A no-account web app that helps community college students track transfer applications, essays, documents, aid and scholarships. All data stays on the student&#x27;s device, with JSON, CSV and calendar export and offline use.</p><p class="project-status">Working. My idea, built with Claude.</p><div class="project-links"><a class="project-link" href="https://frediljosue.github.io/transfer-planner/" target="_blank" rel="noopener noreferrer">Open Transfer Planner<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><a class="project-link" href="https://github.com/frediljosue/transfer-planner" target="_blank" rel="noopener noreferrer">Code<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div></div></article>
+<article class="project-card software-card">
+<figure class="software-media"><img width="1387" height="650" class="software-image" src="img/meteor.webp" alt="A list of historical impacts beside a map with damage zones drawn as rings" loading="lazy"/><figcaption>The Chelyabinsk meteor replayed on today&#x27;s map</figcaption></figure>
+<div class="project-copy"><h3>Meteor Madness Simulator</h3><p>A website that models an asteroid impact on Earth. You set the size, speed and angle, and it maps the damage zones and compares ways to stop it, using NASA near-Earth object and Sentry risk data.</p><p>Built by a team of five, Cosmos App, for the 2025 NASA Space Apps Challenge.</p><p class="project-status">1st place at the local event.</p></div></article></div></section></div>
+<section id="research" class="research-section"><div class="page-width research-inner"><div class="section-heading"><span class="section-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"></path><path d="M8.5 2h7"></path><path d="M7 16h10"></path></svg></span>
+<h2>Research: testing the sensor our air monitor will be judged against</h2></div><div class="research-intro"><div><p class="research-role">Student Researcher, STEM Research Institute at Miami Dade College, summer 2026, with faculty mentor Orestes Cubas Farinas.</p><p>I deployed a PurpleAir Flex, collected its data from June to July and plotted it in MATLAB. The result is a technical baseline for a Raspberry Pi monitor our team is building.</p><p><strong>What I found:</strong> it is low cost, easy to install and runs continuously. Its limits are sensitivity to humidity, lower accuracy than reference-grade monitors and full datasets that must be pulled from an SD card by hand.</p></div><div class="sensor-images">
+<figure><img width="603" height="680" src="img/sensor.webp" alt="PurpleAir Flex sensor deployed for the research study" loading="lazy"/><figcaption>The sensor mounted up high for cleaner readings</figcaption></figure>
+<figure><img width="905" height="1020" src="img/sensor-inside.webp" alt="Inside the PurpleAir Flex showing its particle sensors and electronics" loading="lazy"/><figcaption>Inside: the two laser particle sensors</figcaption></figure></div></div>
+<div class="research-steps"><div><span aria-hidden="true">1</span><h3>PurpleAir Flex</h3><p>Two laser particle sensors, logging every 2 minutes</p></div><div><span aria-hidden="true">2</span><h3>Reference data</h3><p>PM1, PM2.5 and PM10, plus temperature, humidity and pressure</p></div><div><span aria-hidden="true">3</span><h3>Raspberry Pi monitor</h3><p>Next step: compare its readings against the baseline</p></div></div>
+<figure class="research-chart"><div class="chart-scroll" tabindex="0" role="region" aria-label="Air quality chart"><img width="2376" height="1068" src="img/aqi.webp" alt="PM2.5 air quality index from both PurpleAir sensor channels, June to July 2026, over EPA category bands" loading="lazy"/></div><figcaption>PM2.5 air quality index from both sensor channels, June to July 2026, over the EPA category bands. The two channels track each other closely, with a few short spikes.</figcaption></figure><p class="research-support">Presented as a 48 by 36 inch poster and abstract at the institute&#x27;s symposium. Supported in part by the U.S. Department of Education and the National Science Foundation.</p></div></section>
+<section id="leadership" class="page-width leadership-section"><div class="section-heading"><span class="section-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span>
+<h2>Leadership, community and awards</h2></div><div class="leadership-grid">
+<article><h3>IEEE Robotics and Automation Society</h3><p>Vice President at Padrón Campus since June 2026. I helped re-establish the club and mentor the member team working on the <a href="#rover">MRV-6 rover</a>.</p></article>
+<article><h3>The World of Microcontrollers</h3><p>An introductory hardware workshop I created and presented for the club.</p></article>
+<article><h3>Engineering service</h3><p>IEEE Robotics and Automation Society Day of Service, November 2026. Virginia Key Beach Cleanup with Engineers for a Sustainable World, October 2026.</p></article>
+<article><h3>SharkByte</h3><p>3rd place with my team in the EC-Council Challenge, fall 2026.</p></article></div></section>
+<section class="story-section"><div class="page-width story-grid"><div><div class="section-heading">
+<h2>Why I engineer</h2></div><div class="story-accent" aria-hidden="true"></div></div><div class="story-copy"><p>I grew up in Honduras. As a kid I traveled to another state to see my dad, who worked in construction. After long days he was often too tired to play. That stuck with me.</p><p>Mechanical Engineering appeals to me because of my childhood. Since I was a kid, I have loved technology and what it is able to accomplish. I remember asking my family how the car and our toys worked. As I grew, I started playing with Legos, and I fell in love with the idea of creating, making my own creations using the pieces.</p><p>The last thing that made me realize that I want to study this field was Tony Stark and Peter Parker. I remember thinking how cool they were when they created their own technologies.</p><blockquote>I want to build robots and machines that take on the hardest physical work, so parents get more time with their kids.</blockquote></div></div></section>
+<section class="page-width skills-coursework"><div>
+<h2>Skills</h2><dl class="skills-list"><div><dt>Hardware</dt><dd>Arduino, ESP32, Raspberry Pi, sensors, 3D printing</dd></div><div><dt>Programming</dt><dd>Python, MATLAB, Git and GitHub</dd></div><div><dt>Design and data</dt><dd>Blender, matplotlib, technical posters</dd></div><div><dt>AI tools</dt><dd>AI-assisted development with Claude</dd></div></dl></div><div>
+<h2>Engineering coursework</h2><div class="coursework-item"><h3>Completed</h3><p>Calculus 1 and 2, Physics with Calculus 1, Python programming</p></div><div class="coursework-item"><h3>Spring 2027</h3><p>Calculus 3, Differential Equations, Linear Algebra</p></div></div></section>
+<section id="resume" class="resume-section"><div class="page-width resume-grid"><div>
+<h2>Resume</h2><p>One page, PDF.</p><a class="portfolio-button primary-button" href="resume/Resume_Fredil_Martinez.pdf" download="Resume_Fredil_Martinez.pdf">Download resume<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg></a></div><a href="resume/Resume_Fredil_Martinez.pdf" target="_blank" rel="noopener noreferrer" class="resume-preview" aria-label="Open resume PDF"><img width="1445" height="1870" src="img/resume.webp" alt="One-page resume of Fredil Martinez Orellana" loading="lazy"/></a></div></section></main>
+<footer id="contact" class="contact-footer"><div class="page-width">
+<h2>Looking for a robotics or mechanical engineering student?</h2><div class="contact-links"><a href="mailto:frediljosue@gmail.com"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>frediljosue@gmail.com<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><a href="https://github.com/frediljosue" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>github.com/frediljosue<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>Miami, Florida</span></div></div></footer></div>
 <script>
 {
-  // Claude's page viewer blocks plain download links, so save through its API there. Elsewhere the link works by itself.
-  const a = document.getElementById('dl'), msg = document.getElementById('dlmsg');
-  if (window.claude?.use) {
-    const api = window.claude.use('downloads'), file = fetch(a.href).then(r => { if (!r.ok) throw 0; return r.blob(); });
-    file.catch(() => {});
-    a.addEventListener('click', async e => {
-      e.preventDefault();
-      msg.textContent = 'Preparing the file…';
-      try {
-        const d = await api;
-        if (!d) throw 0;
-        await d.save({ filename: 'Resume_Fredil_Martinez.pdf', data: await file });
-        msg.textContent = '';
-      } catch { msg.textContent = 'The download did not go through. The full resume is shown on this page.'; }
-    });
-  }
+  const root = document.documentElement, theme = document.querySelector('.theme-control'), menu = document.querySelector('.mobile-menu-control'), nav = document.getElementById('mobile-navigation');
+  const label = () => theme.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  const open = on => { nav.classList.toggle('is-open', on); menu.setAttribute('aria-expanded', on); menu.setAttribute('aria-label', on ? 'Close menu' : 'Open menu'); };
+  label();
+  theme.addEventListener('click', () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.theme = root.dataset.theme } catch {} label(); });
+  menu.addEventListener('click', () => open(!nav.classList.contains('is-open')));
+  nav.addEventListener('click', () => open(false));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('is-open')) { open(false); menu.focus(); } });
 }
 </script>
 </body>
