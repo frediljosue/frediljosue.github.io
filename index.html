@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fredil Martinez portfolio</title>
+<meta name="claude:search" content="Mechanical engineering student portfolio and resume website for Fredil Martinez Orellana. Shows a robot arm build, microcontroller tools, a transfer planner and air quality research, with screenshots, a sensor data chart and a downloadable resume. Dark graphite opening with red accents, white and gray sections below.">
+<meta name="description" content="Fredil Martinez Orellana, mechanical engineering student in Miami. Robotics, 3D-printed design, microcontrollers and sensor research.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* Spacing: multiples of 8px. Type: 18px base, ratio 1.2 (15 18 22 26 31 37 45 54). */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121417);--ink:light-dark(#16191d,#f0f2f4);--mute:light-dark(#555c66,#aeb5be);--line:light-dark(#d3d7dc,#363c45);--soft:light-dark(#eef0f2,#1c1f24);--main:#1d2127;--link:light-dark(#b8232a,#ff9c9c);--accent:#cf2a31;--on:#fff;
+--t-1:15px;--t0:18px;--t1:22px;--t2:26px;--t3:31px;--t5:45px;--t6:54px;
+--s1:8px;--s2:16px;--s3:24px;--s4:32px;--s6:48px;--s8:64px;--s12:96px;
+--glass:#1a1e2480;--glass2:#ffffff1a;--rim:#ffffff59}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--t0)/28px Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed","Arial Narrow",sans-serif;font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:var(--t6);line-height:56px;letter-spacing:-.01em}h2{font-size:var(--t5);line-height:48px}h3{font-size:var(--t3);line-height:32px}
+p{margin:0;max-width:64ch}a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+img{display:block;max-width:100%;height:auto}
+.band{padding:var(--s12) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s8);align-items:center}
+.lead{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+.stack{display:grid;gap:var(--s2);align-content:start}.items{gap:var(--s12)}.items>h2{margin-bottom:calc(-1*var(--s6))}.wide{gap:var(--s4)}
+.status{font-weight:600;font-size:var(--t-1);line-height:24px;padding-left:var(--s2);border-left:4px solid var(--accent)}
+.blue{background:var(--main);color:#fff}
+.orange{background:var(--accent);color:var(--on)}.orange a{color:var(--on)}
+.soft{background:var(--soft)}
+/* Layered glass: a tinted, blurred sheet with a light rim, and thinner sheets on top of it. */
+.glass{background:var(--glass);border:1px solid var(--rim);box-shadow:inset 0 1px 0 #ffffff40,0 24px 64px #0006;-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5);border-radius:16px}
+.glass2{background:var(--glass2);border:1px solid var(--rim);box-shadow:inset 0 1px 0 #ffffff2e;border-radius:8px}
+/* Ambient light: soft red and blue glows behind the dark sections. */
+.glow{position:relative;isolation:isolate;overflow:clip}
+.glow::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(48% 40% at 8% 12%,#cf2a3173,transparent),radial-gradient(48% 40% at 96% 56%,#2f86c266,transparent),radial-gradient(40% 32% at 24% 100%,#cf2a3159,transparent)}
+/* The hero light stays on the empty side, so it never tints the photo. */
+.hero::before{background:radial-gradient(40% 56% at 0 24%,#cf2a3180,transparent),radial-gradient(32% 40% at 16% 100%,#2f86c259,transparent)}
+.top{background:#1a1e24a6;position:sticky;top:0;z-index:5;margin-bottom:-64px;border-radius:0;border-width:0 0 1px;box-shadow:none;padding:0 max(5vw,16px);color:#fff}
+nav{display:flex;flex-wrap:wrap;gap:0 var(--s3);align-items:center;min-height:64px}
+nav a{color:#fff;text-decoration:none;font-weight:500;min-height:48px;display:flex;align-items:center}nav a:hover{text-decoration:underline}
+nav a:first-child{margin-right:auto;font-weight:600}
+.hero{min-height:100vh;min-height:100svh;display:grid;align-content:end;gap:var(--s3);padding-block:88px var(--s4)}
+.hero>*{width:100%}
+.photo{position:absolute;inset:0;z-index:-2;overflow:clip}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo .fill{inset:-48px;width:calc(100% + 96px);height:calc(100% + 96px);max-width:none;filter:blur(32px) brightness(.55)}
+.photo .main{left:auto;width:62%;object-position:50% 100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%);mask-image:linear-gradient(90deg,transparent,#000 24%)}
+.panel{max-width:528px;padding:var(--s4);gap:var(--s3)}
+.btns{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.btn{min-height:48px;padding:0 var(--s3);display:inline-flex;align-items:center;font-weight:600;text-decoration:none;color:#fff}
+.btn.main{background:var(--accent);border:1px solid var(--accent);border-radius:8px;color:var(--on)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s1);margin-block:0;padding:var(--s1)}
+.facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:var(--s2)}.facts dd{margin:0;font:700 var(--t5)/48px "Barlow Semi Condensed",sans-serif}.facts dt{font-size:var(--t-1);line-height:20px}
+.spec{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s1) var(--s3);border-top:2px solid var(--ink);padding-top:var(--s2)}
+.spec dt{font-weight:600}.spec dd{margin:0;color:var(--mute)}
+figure{margin:0}figcaption{font-size:var(--t-1);line-height:24px;color:var(--mute);margin-top:var(--s1)}
+.shot{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.pair{display:flex;gap:var(--s3);align-items:flex-end;justify-content:center}.pair figure{flex:1}.pair img{margin:auto;max-height:464px;border-radius:8px}.pair figcaption{text-align:center}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4);list-style:none;padding:0;margin:0}
+.flow li{padding:var(--s3);position:relative}.flow li+li::before{content:"";position:absolute;left:-33px;top:50%;width:32px;border-top:2px solid #fff}
+.flow b{display:block;font:700 var(--t2)/32px "Barlow Semi Condensed",sans-serif;margin-bottom:var(--s1)}
+.blue figcaption{color:#e3e6ea}.sensor{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}.sensor img{width:100%}.scroll{overflow-x:auto;border-radius:8px}
+.rows{list-style:none;margin:0;padding:0}.rows li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--s1) var(--s4);padding:var(--s3) 0;border-top:1px solid var(--line)}
+.rows h3{font-size:var(--t2)}.mail{font-size:var(--t1);line-height:32px;font-weight:600}
+@media(min-width:1600px){.photo .main{width:56%}}
+@media(max-width:1000px){.two,.lead,.sensor{gap:var(--s6)}h1{font-size:45px;line-height:48px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){h1{font-size:37px;line-height:40px}h2{font-size:37px;line-height:40px}h3{font-size:26px;line-height:32px}.band{padding-block:var(--s8)}.items{gap:var(--s8)}.items>h2{margin-bottom:calc(-1*var(--s4))}
+.two,.lead,.sensor{grid-template-columns:minmax(0,1fr);gap:var(--s3)}.pic-first{order:-1}
+.top{position:relative;padding-block:var(--s1);margin-bottom:0;background:#1d2127}html{scroll-padding-top:16px}nav{gap:0;justify-content:space-between;font-size:16px}nav a:first-child{width:100%}
+.hero{min-height:0;padding-block:min(72vw,480px) var(--s3);gap:var(--s2)}.photo .main{width:100%;height:auto;aspect-ratio:1500/1340;bottom:auto;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+.hero::before{background:radial-gradient(80% 32% at 0 64%,#cf2a3180,transparent),radial-gradient(80% 32% at 100% 96%,#2f86c266,transparent)}.panel{padding:var(--s3);max-width:none}.flow{grid-template-columns:minmax(0,1fr)}.scroll img{max-width:none;width:760px}.flow li+li::before{left:50%;top:-33px;width:0;height:32px;border:0;border-left:2px solid #fff}.rows li{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-transparency:reduce){.glass{background:#1a1e24;-webkit-backdrop-filter:none;backdrop-filter:none}}
+</style>
+</head>
+<body>
+<div class="top glass"><div class="in"><nav aria-label="Sections"><a href="#top">Fredil Martinez Orellana</a><a href="#projects">Projects</a><a href="#research">Research</a><a href="#leadership">Leadership</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav></div></div>
+<header class="hero blue band glow" id="top">
+<div class="photo"><img class="fill" src="img/learm-test.webp" alt=""><img class="main" src="img/learm-test.webp" width="1500" height="1340" alt="Student in glasses, white shirt and black tie holding multimeter probes over the controller board of a blue robot arm"></div>
+<div class="in"><div class="stack panel glass">
+<h1>Mechanical engineering student building robots and the tools to make them</h1>
+<p>I study at The Honors College at Miami Dade College and will transfer in fall 2027 to finish my degree in mechanical engineering, aiming for robotics and mechatronics.</p>
+<div class="btns"><a class="btn main" href="#projects">See the work</a><a class="btn glass2" href="#resume">Resume</a><a class="btn glass2" href="https://github.com/frediljosue">GitHub</a></div>
+</div></div>
+<dl class="in facts glass" aria-label="Highlights">
+<div class="glass2"><dt>NASA Space Apps Challenge local event 2025, Team Cosmos App</dt><dd>1st</dd></div>
+<div class="glass2"><dt>GPA, The Honors College</dt><dd>3.86</dd></div>
+<div class="glass2"><dt>Vice President, IEEE Robotics and Automation Society at Padrón Campus</dt><dd>VP</dd></div>
+<div class="glass2"><dt>Transferring for mechanical engineering</dt><dd>2027</dd></div>
+</dl>
+</header>
+
+<main>
+<section class="band" id="projects"><div class="in stack items"><h2>Hardware builds</h2>
+<div class="two lead"><div class="stack"><h3>LeArm robot arm</h3><p>An ESP32 robot arm I built with my robotics club and programmed in the Arduino IDE, working through compilation and library issues.</p><p>I used a multimeter to measure the voltage it needed to work properly. It can now grip a bottle and lift it off the table.</p><p><a href="https://www.instagram.com/reel/DagP8_kPJAR/">Full build video</a> · <a href="https://www.instagram.com/reel/DayQeQ8PlGL/">Pickup and delivery</a> · <a href="https://www.instagram.com/ieeeroboticsmdc/">Club Instagram</a></p></div>
+<figure class="pic-first"><video class="shot" src="video/learm-lift.mp4" poster="img/learm-lift.webp" width="1276" height="720" controls muted playsinline preload="none" aria-label="The blue robot arm closes its gripper on a soda bottle and lifts it off the table. No sound."></video><figcaption>The arm lifting a bottle, 10 seconds, no sound</figcaption></figure></div>
+<div class="two"><figure><img class="shot" src="img/adapter.webp" width="1600" height="1200" alt="Four groups of red 3D parts: a square base plate with a round housing, a tall sleeve, a lever ring with a retaining ring, and six curved iris blades" loading="lazy"><figcaption>Base, sleeve, lever ring with retainer, and the six blades, drawn from the print files</figcaption></figure>
+<div class="stack"><h3>Microscope phone adapter</h3><p>A 3D-printed eyepiece mount for lab microscopes, with swappable plates so different phones fit the same mount.</p><p>This version uses a six-blade iris moved by a lever ring. A full set takes about 95 g of PLA and 4 hours to print.</p><p class="status">In progress. Designed with Claude.</p></div></div>
+<div class="two"><div class="stack"><h3 id="rover">MRV-6 rover</h3><p>A six-wheel rover with rocker-bogie suspension, a chassis with a battery drawer and electronics tray, and a camera head on a panning mast.</p><p><strong>My role: mentor.</strong> I guide the robotics club team working on this rover.</p><p>The 25 print files are ready for a Prusa MK3S. One full rover is estimated at 1.6 kg of ABS and 243 hours of printing.</p><p class="status">Ready to print. Designed by the team with Claude.</p></div>
+<figure class="pic-first"><img class="shot" src="img/rover.webp" width="1800" height="900" alt="Six red 3D rover parts: a treaded wheel, bogie arm, chassis box, rocker hub, rocker arm and camera head" loading="lazy"><figcaption>Wheel, bogie, chassis, rocker hub, rocker arm and camera head, drawn from the print files</figcaption></figure></div></div></section>
+
+<section class="band soft" id="tools"><div class="in stack items"><h2>Software tools</h2>
+<div class="two"><div class="stack"><h3>MicroLab, a bench you can’t burn out</h3><p>A 3D browser simulator so Robotics Club members can practice before touching hardware. Wire a circuit, write real Arduino code, and it warns you about mistakes such as too much current on a pin.</p><p><strong>23 boards, 57 parts and 12 lessons.</strong></p><p class="status">Working. Built with Claude.</p><p><a href="https://frediljosue.github.io/MicroLab/">Open MicroLab</a> · <a href="https://github.com/frediljosue/MicroLab">Code</a></p></div>
+<figure class="pic-first"><img class="shot" src="img/microlab.webp" width="1600" height="950" alt="MicroLab: an Arduino Uno wired to a sensor and a small display, beside its code" loading="lazy"><figcaption>A weather station running on a simulated Arduino Uno</figcaption></figure></div>
+<div class="two"><figure><img class="shot" src="img/inspector.webp" width="1600" height="900" alt="Wiring Inspector labelling an ESP32 board and an OLED display on live camera video" loading="lazy"><figcaption>Identifying a real ESP32 and display through a phone camera</figcaption></figure>
+<div class="stack"><h3>Wiring Inspector</h3><p>A camera app that checks microcontroller wiring before you power it on. It names the parts it sees, asks when it isn’t sure, marks problems on the video and suggests a fix.</p><p>Works with a laptop webcam, or a phone linked by QR code.</p><p class="status">In development. Built with Claude.</p><p><a href="https://frediljosue.github.io/Microcontroller-Inspector/">Open Wiring Inspector</a> · <a href="https://github.com/frediljosue/Microcontroller-Inspector">Code and guide</a></p></div></div>
+<div class="two"><div class="stack"><h3>Transfer Planner</h3><p>A no-account web app that helps community college students track transfer applications, essays, documents, aid and scholarships. All data stays on the student’s device, with JSON, CSV and calendar export and offline use.</p><p class="status">Working. My idea, built with Claude.</p><p><a href="https://frediljosue.github.io/transfer-planner/">Open Transfer Planner</a> · <a href="https://github.com/frediljosue/transfer-planner">Code</a></p></div>
+<figure class="pic-first"><img class="shot" src="img/planner.webp" width="1600" height="950" alt="Transfer Planner overview screen with a sidebar for universities, scholarships, courses, essays and deadlines" loading="lazy"><figcaption>The overview screen before any schools are added</figcaption></figure></div>
+<div class="two"><figure><img class="shot" src="img/meteor.webp" width="1387" height="650" alt="Meteor Madness Simulator with a list of historical impacts, Chelyabinsk selected, and damage zones drawn as rings on a map" loading="lazy"><figcaption>The Chelyabinsk meteor replayed on today’s map</figcaption></figure>
+<div class="stack"><h3>Meteor Madness Simulator</h3><p>A website that models an asteroid impact on Earth. You set the size, speed and angle, and it maps the damage zones and compares ways to stop it, using NASA near-Earth object and Sentry risk data.</p><p>Built by a team of five, Cosmos App, for the 2025 NASA Space Apps Challenge.</p><p class="status">1st place at the local event.</p></div></div>
+</div></section>
+
+<section class="band blue glow" id="research"><div class="in stack wide">
+<div class="two sensor"><div class="stack">
+<h2>Research: testing the sensor our air monitor will be judged against</h2>
+<p>Student Researcher, STEM Research Institute at Miami Dade College, summer 2026, with faculty mentor Orestes Cubas Farinas.</p>
+<p>I deployed a PurpleAir Flex, collected its data from June to July and plotted it in MATLAB. The result is a technical baseline for a Raspberry Pi monitor our team is building.</p>
+<p><strong>What I found:</strong> it is low cost, easy to install and runs continuously. Its limits are sensitivity to humidity, lower accuracy than reference-grade monitors and full datasets that must be pulled from an SD card by hand.</p>
+</div><div class="pair"><figure><img src="img/sensor.webp" width="603" height="680" alt="White PurpleAir Flex sensor strapped to a metal pole" loading="lazy"><figcaption>The sensor mounted up high for cleaner readings</figcaption></figure><figure><img src="img/sensor-inside.webp" width="905" height="1020" alt="Underside of the sensor showing two metal particle counters side by side, each with a small fan" loading="lazy"><figcaption>Inside: the two laser particle sensors</figcaption></figure></div></div>
+<ol class="flow"><li class="glass2"><b>PurpleAir Flex</b>Two laser particle sensors, logging every 2 minutes</li><li class="glass2"><b>Reference data</b>PM1, PM2.5 and PM10, plus temperature, humidity and pressure</li><li class="glass2"><b>Raspberry Pi monitor</b>Next step: compare its readings against the baseline</li></ol>
+<figure><div class="scroll" tabindex="0" role="region" aria-label="Air quality chart"><img src="img/aqi.webp" width="2376" height="1068" alt="Chart of PM2.5 air quality index from mid June to mid July 2026. Most readings sit in the low bands, with a few short spikes far above them, and both sensor channels follow each other closely." loading="lazy"></div><figcaption>PM2.5 air quality index from both sensor channels, June to July 2026, over the EPA category bands. The two channels track each other closely, with a few short spikes.</figcaption></figure>
+<p>Presented as a 48 by 36 inch poster and abstract at the institute’s symposium. Supported in part by the U.S. Department of Education and the National Science Foundation.</p>
+</div></section>
+
+<section class="band soft" id="leadership"><div class="in stack wide"><h2>Leadership, community and awards</h2><ul class="rows">
+<li><h3>IEEE Robotics and Automation Society</h3><p>Vice President at Padrón Campus since June 2026. I helped re-establish the club and mentor the member team working on the <a href="#rover">MRV-6 rover</a>.</p></li>
+<li><h3>The World of Microcontrollers</h3><p>An introductory hardware workshop I created and presented for the club.</p></li>
+<li><h3>Engineering service</h3><p>IEEE Robotics and Automation Society Day of Service, November 2026. Virginia Key Beach Cleanup with Engineers for a Sustainable World, October 2026.</p></li>
+<li><h3>SharkByte</h3><p><strong>3rd place</strong> with my team in the EC-Council Challenge, fall 2026.</p></li>
+</ul></div></section>
+
+<section class="band"><div class="in two" style="align-items:start">
+<div class="stack"><h2>Why I engineer</h2><p>I grew up in Honduras. As a kid I traveled to another state to see my dad, who worked in construction. After long days he was often too tired to play. That stuck with me.</p><p>Mechanical Engineering appeals to me because of my childhood. Since I was a kid, I have loved technology and what it is able to accomplish. I remember asking my family how the car and our toys worked. As I grew, I started playing with Legos, and I fell in love with the idea of creating, making my own creations using the pieces.</p><p>The last thing that made me realize that I want to study this field was Tony Stark and Peter Parker. I remember thinking how cool they were when they created their own technologies.</p><p>I want to build robots and machines that take on the hardest physical work, so parents get more time with their kids.</p></div>
+<div class="stack"><h2>Skills</h2><dl class="spec"><dt>Hardware</dt><dd>Arduino, ESP32, Raspberry Pi, sensors, 3D printing</dd><dt>Programming</dt><dd>Python, MATLAB, Git and GitHub</dd><dt>Design and data</dt><dd>Blender, matplotlib, technical posters</dd><dt>AI tools</dt><dd>AI-assisted development with Claude</dd></dl>
+<h2 style="margin-top:32px">Engineering coursework</h2><dl class="spec"><dt>Completed</dt><dd>Calculus 1 and 2, Physics with Calculus 1, Python programming</dd><dt>Spring 2027</dt><dd>Calculus 3, Differential Equations, Linear Algebra</dd></dl></div>
+</div></section>
+<section class="band soft" id="resume"><div class="in two" style="align-items:start"><div class="stack"><h2>Resume</h2><p>One page, PDF.</p><p><a class="btn main" id="dl" href="resume/Resume_Fredil_Martinez.pdf" download>Download resume</a></p><p id="dlmsg" role="status"></p></div>
+<figure><img class="shot" src="img/resume.webp" width="1445" height="1870" alt="Preview of the one-page resume of Fredil Martinez Orellana" loading="lazy"></figure></div></section>
+</main>
+
+<footer class="band orange" id="contact"><div class="in two"><h2>Looking for a robotics or mechanical engineering student?</h2><div class="stack"><p class="mail"><a href="mailto:frediljosue@gmail.com">frediljosue@gmail.com</a><br><a href="https://github.com/frediljosue">github.com/frediljosue</a></p><p>Miami, Florida</p></div></div></footer>
+<script>
+{
+  // Claude's page viewer blocks plain download links, so save through its API there. Elsewhere the link works by itself.
+  const a = document.getElementById('dl'), msg = document.getElementById('dlmsg');
+  if (window.claude?.use) {
+    const api = window.claude.use('downloads'), file = fetch(a.href).then(r => { if (!r.ok) throw 0; return r.blob(); });
+    file.catch(() => {});
+    a.addEventListener('click', async e => {
+      e.preventDefault();
+      msg.textContent = 'Preparing the file…';
+      try {
+        const d = await api;
+        if (!d) throw 0;
+        await d.save({ filename: 'Resume_Fredil_Martinez.pdf', data: await file });
+        msg.textContent = '';
+      } catch { msg.textContent = 'The download did not go through. The full resume is shown on this page.'; }
+    });
+  }
+}
+</script>
+</body>
+</html>
